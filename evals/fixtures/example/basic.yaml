@@ -1,0 +1,18 @@
+# Minimal sanity-check fixture for `npm run eval`. Replace with real cases
+# from your call sites as you grow the suite.
+description: Summary of a short news-style paragraph
+vars:
+  input_text: |
+    The city council approved a new bike lane network on Tuesday night.
+    The network will add 12 miles of protected lanes connecting downtown
+    to three residential neighborhoods by 2027. Funding comes from a
+    federal grant and a 0.25% sales-tax increase.
+assert:
+  - type: icontains
+    value: bike
+  - type: icontains
+    value: "12"
+  - type: javascript
+    value: output.length > 40 && output.length < 1000
+  - type: not-icontains
+    value: As an AI

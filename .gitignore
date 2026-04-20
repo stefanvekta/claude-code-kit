@@ -1,0 +1,22 @@
+# Kit repo hygiene (NOT the installable template — that's .gitignore.template)
+
+node_modules/
+.DS_Store
+
+# OS / editor
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local testing
+tmp/
+.tmp/
+
+# Backups from setup.sh test runs in this repo
+*.backup-*
+
+# If someone tests setup.sh inside this repo, these would appear
+HANDOFF.md
+CLAUDE.local.md
+.claude/settings.local.json

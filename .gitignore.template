@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build
+dist/
+.next/
+out/
+build/
+
+# Testing
+coverage/
+test-results/
+playwright-report/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Turbo
+.turbo/
+
+# Docker
+docker-compose.override.yml
+
+# Database
+*.db
+*.sqlite
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Ephemeral API scratch + demo harness runtime
+upload-response.json
+infra/demo/harness.log
+infra/demo/harness.pid
+
+# Claude Code kit
+.claude/settings.local.json
+CLAUDE.local.md
+HANDOFF.md
+*.backup-*
+evals/.cache/
+evals/results/

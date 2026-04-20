@@ -1,0 +1,40 @@
+# Custom Semgrep rules. Reference from your security CI job (pairs with
+# the public p/typescript and p/nextjs rulesets). Add or remove rules as
+# your project's pitfall ledger grows.
+
+rules:
+  - id: use-cache-forbids-dynamic-apis
+    message: >-
+      'use cache' functions can't read cookies() or headers() — Next.js 16 rule.
+      Move the call above the directive, or use 'use cache: private'.
+    severity: ERROR
+    languages: [typescript, tsx]
+    patterns:
+      - pattern-either:
+          - pattern: |
+              "use cache";
+              ...
+              cookies(...)
+          - pattern: |
+              "use cache";
+              ...
+              headers(...)
+          - pattern: |
+              'use cache';
+              ...
+              cookies(...)
+          - pattern: |
+              'use cache';
+              ...
+              headers(...)
+
+  - id: jsonb-uuid-any-antipattern
+    message: >-
+      Detected `= ANY(...::uuid[])` on a JSONB column. JSONB id-array
+      columns are string[] in the DB; the uuid[] cast returns zero rows
+      silently. Use `col::jsonb @> to_jsonb(id::text)` or a helper like
+      `jsonbArrayContainsId(col, id)`.
+    severity: ERROR
+    languages: [typescript, tsx]
+    patterns:
+      - pattern-regex: '=\s*ANY\s*\([^)]*::uuid\[\]'

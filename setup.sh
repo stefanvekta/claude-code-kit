@@ -17,7 +17,7 @@
 set -euo pipefail
 
 # Default KIT_SOURCE to the directory this script lives in. That way
-# `git clone <kit-repo> ~/claude-code-kit && ~/claude-code-kit/setup.sh`
+# `git clone https://github.com/stefanvekta/claude-code-kit ~/claude-code-kit && ~/claude-code-kit/setup.sh`
 # works without extra env vars.
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 KIT_SOURCE="${CLAUDE_KIT_SOURCE:-$SCRIPT_DIR}"

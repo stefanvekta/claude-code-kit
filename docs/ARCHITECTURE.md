@@ -191,7 +191,7 @@ All existing files are backed up with timestamp before overwriting.
 The script reads from a kit source directory — by default, the directory the script lives in. Override via `CLAUDE_KIT_SOURCE=<path>`. This means the common pattern is:
 
 ```bash
-git clone <kit-repo-url> ~/claude-code-kit
+git clone https://github.com/stefanvekta/claude-code-kit ~/claude-code-kit
 # ... later, in any project
 ~/claude-code-kit/setup.sh
 ```

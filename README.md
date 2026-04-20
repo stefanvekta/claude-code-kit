@@ -8,7 +8,7 @@ Built for solo operators and small teams who ship real production apps with Clau
 
 ```bash
 # 1. Clone this kit next to your projects
-git clone <this-repo-url> ~/claude-code-kit
+git clone https://github.com/stefanvekta/claude-code-kit ~/claude-code-kit
 
 # 2. Install the user-level defaults once per machine
 ~/claude-code-kit/setup.sh --user-level

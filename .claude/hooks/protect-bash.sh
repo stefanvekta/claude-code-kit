@@ -18,6 +18,22 @@ if printf '%s' "$cmd" | grep -qE ':\(\)\{[[:space:]]*:\|:&[[:space:]]*\};:|dd[[:
 fi
 
 # 2. Writes to main / master — direct commits, pushes, force pushes.
+#
+# 2a. `git commit` while HEAD is on main/master. Branch + PR workflow only.
+#     Detect by querying HEAD inside the project dir; subshell isolates `cd`
+#     failure so an unset $CLAUDE_PROJECT_DIR or a non-git cwd cleanly skips.
+if printf '%s' "$cmd" | grep -qE 'git[[:space:]]+commit([[:space:]]|$)'; then
+  # `symbolic-ref` works on empty repos (no commits yet); `rev-parse` doesn't.
+  # Detached HEAD returns nonzero from symbolic-ref → empty string → no match.
+  current_branch="$(cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null && git symbolic-ref --short HEAD 2>/dev/null || echo "")"
+  case "$current_branch" in
+    main | master)
+      echo "BLOCKED: 'git commit' while HEAD is on $current_branch. Branch + PR workflow only — create a feature branch first ('git switch -c <name>'). Override is possible by editing this hook, but it's almost always wrong on a shared branch." >&2
+      exit 2
+      ;;
+  esac
+fi
+# 2b. `git push` to main/master.
 if printf '%s' "$cmd" | grep -qE 'git[[:space:]]+push[[:space:]].*(origin[[:space:]]+)?(main|master)([[:space:]]|$)'; then
   echo "BLOCKED: pushing to main/master. Create a feature branch and open a PR (use /pr)." >&2
   exit 2

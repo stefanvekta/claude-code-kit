@@ -80,7 +80,7 @@ All fire 100% of the time. No way to bypass short of editing the scripts.
 | Hook | What it blocks |
 |---|---|
 | `block-secrets.sh` | Writes to `.env*`; inline `sk-*`, `AKIA*`, `ghp_*`, private keys |
-| `protect-bash.sh` | `rm -rf /`, forkbombs, `dd if=`, `mkfs.*`, `chmod 777 /`; `git push` to main; `git push --force`; `git reset --hard`; `drizzle-kit push`; `supabase db reset`; `prisma db push`; `--accept-data-loss`; `npm publish`; `--no-verify`; `pnpm` / `yarn` (npm-first) |
+| `protect-bash.sh` | `rm -rf /`, forkbombs, `dd if=`, `mkfs.*`, `chmod 777 /`; `git commit` while HEAD is on `main`/`master`; `git push` to main; `git push --force`; `git reset --hard`; `drizzle-kit push`; `supabase db reset`; `prisma db push`; `--accept-data-loss`; `npm publish`; `--no-verify`; `pnpm` / `yarn` (npm-first) |
 | `forbid-dangerous-patterns.sh` | `= ANY(...::uuid[])` on JSONB columns; `'use cache'` + `cookies()` / `headers()` in the same file |
 | `format-on-save.sh` | Nothing. Runs prettier on every ts/tsx/json/md/css/yml write. Non-blocking. |
 | `session-start-banner.sh` | Nothing. Injects house rules at session start. |

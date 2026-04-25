@@ -26,7 +26,7 @@ Full command list: `/help`. Subagent list: `/agents`.
 - **14 subagents** under `.claude/agents/` — `security-reviewer`, `code-reviewer`, `test-writer`, `debugger`, `db-migration-expert`, `docs-writer`, `accessibility-auditor`, `performance-analyzer`, `pr-describer`, `dependency-auditor`, `prompt-auditor`, `verification-auditor`, `supervisor`, `visual-validator`.
 - **6 hooks** under `.claude/hooks/` that fire deterministically:
   - `block-secrets.sh` — blocks writes to `.env*` and inline secret patterns.
-  - `protect-bash.sh` — blocks `rm -rf /`, `git push --force`, direct commits to main, destructive DB ops, `pnpm`/`yarn` (npm-first), `npm publish`, `--no-verify`, etc.
+  - `protect-bash.sh` — blocks `rm -rf /`, `git push --force`, `git commit` while on main/master, `git push` to main/master, `git reset --hard`, destructive DB ops (`drizzle-kit push`, `supabase db reset`, `prisma db push`, `--accept-data-loss`), `pnpm`/`yarn` (npm-first), `npm publish`, `--no-verify`.
   - `forbid-dangerous-patterns.sh` — blocks known footguns at write time (JSONB `= ANY(...::uuid[])`, `'use cache'` + `cookies()`/`headers()`).
   - `format-on-save.sh` — runs prettier on ts/tsx/json/md/css after each write.
   - `session-start-banner.sh` — prints house rules at session start.
